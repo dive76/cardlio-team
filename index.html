@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#4F46E5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="stylesheet" href="app.css?v=21">
+<link rel="stylesheet" href="app.css?v=22">
 </head>
 <body>
 
@@ -519,6 +519,7 @@
   <form method="dialog" id="keys-form" autocomplete="off">
     <h2 id="k-title">Read cards with your own AI key</h2>
     <p>A photo of a card is sent to Anthropic (Claude) or Google (Gemini) under <b>your</b> API key, and the fields come back for you to check. The key stays in this browser; it never touches iCloud or the team.</p>
+    <p class="fine" id="k-why">cardlio has no server that reads your cards, so reading a photo on this page needs a key of your own; the app's unlock does not include one. No key? Scan in the cardlio app instead<span id="k-hand-wrap" hidden>, or <button class="link" type="button" id="k-by-hand">add the card by hand</button></span>.</p>
     <div class="segmented" id="k-provider" role="group" aria-label="Provider">
       <button type="button" data-provider="claude" aria-pressed="true">Claude</button>
       <button type="button" data-provider="gemini" aria-pressed="false">Gemini</button>
@@ -630,6 +631,6 @@
 <script src="https://cdn.apple-cloudkit.com/ck/2/cloudkit.js"></script>
 <script src="assets/zones.js?v=1"></script>
 <script src="mycards.js?v=4"></script>
-<script src="app.js?v=26"></script>
+<script src="app.js?v=27"></script>
 </body>
 </html>

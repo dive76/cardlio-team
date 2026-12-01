@@ -3798,8 +3798,11 @@
     $("k-fine").textContent = "Get a key at " + AI[p].console + ". A card costs about a cent." + (p === "gemini" ? " Restrict the key to this site (HTTP referrer team.cardlio.app) in Google AI Studio." : "");
   }
   let keysThen = null;   // what to do once a key is saved (a scan that was waiting)
-  function openKeys(then) {
+  // `forScan`: a card photo is waiting for the key, so the dialog also
+  // offers the way that needs no key (the form, typed in).
+  function openKeys(then, forScan) {
     keysThen = then || null;
+    $("k-hand-wrap").hidden = !(forScan && state.team);
     const p = aiProvider();
     setKeyForm(p);
     $("k-claude").value = aiKey("claude");
@@ -3813,6 +3816,11 @@
   for (const b of document.querySelectorAll("#k-provider button")) b.addEventListener("click", () => { storageSet("cardlio.team.ai", b.dataset.provider); setKeyForm(b.dataset.provider); });
   $("ai-keys").addEventListener("click", () => openKeys(null));
   $("k-cancel").addEventListener("click", () => { keysThen = null; $("keys-dialog").close(); });
+  $("k-by-hand").addEventListener("click", () => {
+    keysThen = null; scanQueue = []; scanning = false;
+    $("keys-dialog").close();
+    openCardForm(null);
+  });
   $("k-forget").addEventListener("click", () => {
     for (const k of Object.values(KEY_KEYS)) { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) { /* */ } }
     $("k-claude").value = ""; $("k-gemini").value = ""; $("k-forget").hidden = true;
@@ -3927,7 +3935,7 @@
     if (!file) { scanning = false; return; }
     scanning = true;
     const provider = aiProvider();
-    if (!aiKey(provider)) { scanQueue.unshift(file); scanning = false; openKeys(() => nextScan()); return; }
+    if (!aiKey(provider)) { scanQueue.unshift(file); scanning = false; openKeys(() => nextScan(), true); return; }
     let jpeg;
     try { jpeg = await downscaledJPEG(file, 1600); }
     catch (err) { toast(err.message, true); return nextScan(); }
@@ -3944,7 +3952,7 @@
     } catch (err) {
       $("scan-dialog").close();
       if (err.name === "AbortError") { scanQueue = []; scanning = false; return; }
-      if (err.badKey) { scanQueue.unshift(file); scanning = false; toast(err.message, true); openKeys(() => nextScan()); return; }
+      if (err.badKey) { scanQueue.unshift(file); scanning = false; toast(err.message, true); openKeys(() => nextScan(), true); return; }
       if (err instanceof TypeError) toast("Could not reach " + AI[provider].label + " — offline, or the browser blocked the call", true);
       else toast(err.message, true);
       nextScan();

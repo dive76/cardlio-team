@@ -2,7 +2,7 @@
 // shell opens offline. Only same-origin shell files are cached; every
 // iCloud call (apple-cloudkit.com, icloud.com) and every Apple Maps
 // request (apple-mapkit.com, ls.apple.com) goes to the network.
-const CACHE = "cardlio-team-v12";
+const CACHE = "cardlio-team-v13";
 const SHELL = ["/", "/index.html", "/app.css?v=21", "/app.js?v=26", "/mycards.js?v=4", "/config.js?v=2", "/manifest.webmanifest", "/assets/icon-192.png", "/assets/icon-512.png"];
 
 self.addEventListener("install", (e) => {

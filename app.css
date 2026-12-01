@@ -612,6 +612,7 @@ dialog[open] { animation: dialog-in 0.22s ease; }
 .scan-strip img { width: 120px; height: 76px; object-fit: cover; border-radius: 8px; flex: none; background: var(--card-face); }
 .scan-strip div { display: grid; gap: 2px; min-width: 0; font-size: 13px; color: var(--muted); }
 .scan-strip b { color: var(--ink); font-size: 13.5px; }
+.small-dialog .fine .link { border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; padding: 0; cursor: pointer; }
 .scan-strip .link { border: 0; background: none; color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; padding: 0; cursor: pointer; justify-self: start; }
 @media (max-width: 700px) { #scan-photo { display: none; } }
 
